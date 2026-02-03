@@ -1,8 +1,14 @@
 {
   "DEVICE_001": {
     "webUrl": "https://kiosk-pos.aicard.work/Queue?shopId=8445453f-23dd-4b39-baf0-124a01c86063&branchId=0f6ff938-1c40-4502-b234-85c7ef2b94d1",
-    "videoUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+    "videoUrl": "https://dhzhitpikqufgcgudspw.supabase.co/storage/v1/object/public/vdo/18919677-uhd_2160_3840_60fps%20(1).mp4",
     "layout": "split",
-    "updatedAt": 1770088816
+    "updatedAt": 1770105891,
+    "screen": {
+      "orientation": "row",
+      "splitRatio": 75,
+      "gapPx": 0,
+      "paddingPx": 0
+    }
   }
 }
