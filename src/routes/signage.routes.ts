@@ -24,6 +24,7 @@ signageRouter.get("/config", (req, res) => {
             videoUrl: "",
             layout: "split",
             updatedAt: nowSec(),
+            screen: { orientation: "row", splitRatio: 50, gapPx: 0, paddingPx: 0 },
         });
     }
 
@@ -38,19 +39,36 @@ signageRouter.get("/config", (req, res) => {
 signageRouter.put("/config", requireAdmin, (req, res) => {
     const parsed = PutConfigBodySchema.safeParse(req.body);
     if (!parsed.success) {
-        return res.status(400).json({ error: "INVALID_BODY", detail: parsed.error.flatten() });
+        return res
+            .status(400)
+            .json({ error: "INVALID_BODY", detail: parsed.error.flatten() });
     }
 
-    const { deviceId, webUrl, videoUrl, layout } = parsed.data;
+    const { deviceId, webUrl, videoUrl, layout, screen } = parsed.data;
 
     const store = readStore();
     const prev = store[deviceId];
+
+    // ✅ default screen ถ้าไม่เคยมีมาก่อน
+    const prevScreen = prev?.screen ?? {
+        orientation: "row" as const,
+        splitRatio: 50,
+        gapPx: 0,
+        paddingPx: 0,
+    };
 
     const next: SignageConfig = {
         webUrl: webUrl ?? prev?.webUrl ?? "",
         videoUrl: videoUrl ?? prev?.videoUrl ?? "",
         layout: layout ?? prev?.layout ?? "split",
         updatedAt: nowSec(),
+
+        screen: {
+            orientation: screen?.orientation ?? prevScreen.orientation,
+            splitRatio: screen?.splitRatio ?? prevScreen.splitRatio,
+            gapPx: screen?.gapPx ?? prevScreen.gapPx,
+            paddingPx: screen?.paddingPx ?? prevScreen.paddingPx,
+        },
     };
 
     store[deviceId] = next;
@@ -58,6 +76,7 @@ signageRouter.put("/config", requireAdmin, (req, res) => {
 
     return res.json({ ok: true, deviceId, ...next });
 });
+
 
 /**
  * GET /signage/configs (admin) ดูทั้งหมด
