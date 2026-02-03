@@ -1,0 +1,8 @@
+{
+  "DEVICE_001": {
+    "webUrl": "https://kiosk-pos.aicard.work/Queue?shopId=8445453f-23dd-4b39-baf0-124a01c86063&branchId=0f6ff938-1c40-4502-b234-85c7ef2b94d1",
+    "videoUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+    "layout": "split",
+    "updatedAt": 1770088816
+  }
+}
